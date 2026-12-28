@@ -12,6 +12,27 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+
+
+    signingConfigs {
+        getByName("debug") {
+            storeFile = file("bj.p12")
+            storePassword = "clinometro"
+            keyAlias = "clinometro"
+            keyPassword = "clinometro"
+        }
+    }
+    
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+        release {
+            isMinifyEnabled = true
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
