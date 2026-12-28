@@ -16,7 +16,7 @@ android {
 
     signingConfigs {
         getByName("debug") {
-            storeFile = file("bj.p12")
+            storeFile = file("clinometro.p12")
             storePassword = "clinometro"
             keyAlias = "clinometro"
             keyPassword = "clinometro"
