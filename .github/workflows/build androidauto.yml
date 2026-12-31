@@ -26,5 +26,5 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: clinometro-apk
-          path: app/build/outputs/apk/release/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
       
