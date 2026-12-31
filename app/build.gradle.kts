@@ -37,23 +37,10 @@ android {
     }
     kotlinOptions { jvmTarget = "17" }
 
-    // Firma release: i dati arrivano da variabili d'ambiente (GitHub Secrets), mai dal repository.
-    val ksPath: String? = System.getenv("KEYSTORE_PATH")
-    signingConfigs {
-        if (ksPath != null) {
-            create("release") {
-                storeFile = file(ksPath)
-                storeType = "PKCS12"
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("KEY_ALIAS")
-                keyPassword = System.getenv("KEY_PASSWORD")
-            }
-        }
-    }
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.findByName("release")
+            signingConfig = signingConfigs.findByName("debug")
         }
     }
 }
