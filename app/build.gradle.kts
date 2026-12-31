@@ -13,21 +13,23 @@ android {
         versionName = "1.0"
 
     signingConfigs {
-    create("release") {
-        storeFile = file(System.getenv("KEYSTORE_PATH"))
-        storePassword = System.getenv("KEYSTORE_PASSWORD")
-        keyAlias = System.getenv("KEY_ALIAS")
-        keyPassword = System.getenv("KEY_PASSWORD")
-        storeType = "PKCS12"
+        getByName("debug") {
+            storeFile = file("signing.p12")
+            storePassword = "autolyrics"
+            keyAlias = "autolyrics"
+            keyPassword = "autolyrics"
+        }
     }
-}
 
-buildTypes {
-    getByName("release") {
-        signingConfig = signingConfigs.getByName("release")
-        isMinifyEnabled = false
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
+        }
+        release {
+            isMinifyEnabled = true
+            signingConfig = signingConfigs.getByName("debug")
+        }
     }
-}
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
